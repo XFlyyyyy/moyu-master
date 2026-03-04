@@ -1,0 +1,291 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* 卡通画风全局样式 */
+body {
+  background: linear-gradient(
+    145deg,
+    #fdeff2 0%,
+    #e1f5fe 100%
+  ); /* 浅粉到浅蓝渐变 */
+  font-family:
+    "Comic Sans MS", "Chalkboard SE", "幼圆", "Yuanti SC", cursive, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 背景装饰：漂浮的小鱼和气泡 */
+body::before {
+  content: "🐟🐡🐠🐬";
+  position: absolute;
+  top: 20px;
+  right: 10px;
+  font-size: 40px;
+  opacity: 0.2;
+  transform: rotate(10deg);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: float 20s infinite linear;
+}
+
+body::after {
+  content: "🫧🫧🫧";
+  position: absolute;
+  bottom: 50px;
+  left: 20px;
+  font-size: 30px;
+  opacity: 0.2;
+  pointer-events: none;
+  animation: float 15s infinite reverse;
+}
+
+@keyframes float {
+  from {
+    transform: translateX(0) rotate(0deg);
+  }
+  to {
+    transform: translateX(20px) rotate(5deg);
+  }
+}
+
+/* 所有卡片样式（如果你用了卡片容器） */
+.card,
+.container,
+main > div {
+  background: rgba(255, 255, 255, 0.7) !important; /* 半透明白色 */
+  backdrop-filter: blur(10px);
+  border-radius: 40px !important;
+  padding: 20px !important;
+  box-shadow:
+    0 15px 25px rgba(0, 0, 0, 0.1),
+    0 5px 10px rgba(255, 105, 180, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.01);
+}
+
+/* 按钮样式 */
+button {
+  background: #ffb6c1 !important; /* 粉红 */
+  border: none !important;
+  border-radius: 60px !important;
+  padding: 12px 24px !important;
+  font-size: 1.2rem !important;
+  font-weight: bold !important;
+  color: #4a4a4a !important;
+  box-shadow:
+    0 8px 0 #ff8a9f,
+    0 10px 15px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.1s ease !important;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:active {
+  transform: translateY(8px);
+  box-shadow:
+    0 2px 0 #ff8a9f,
+    0 5px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 如果按钮有不同变体，可以单独调整 */
+.btn-primary {
+  background: #a7e0e0 !important;
+  box-shadow: 0 8px 0 #6fb5b5 !important;
+}
+
+/* 标题 */
+h1,
+h2,
+h3 {
+  color: #5e5e5e;
+  text-shadow: 3px 3px 0 #ffe0f0;
+  letter-spacing: 1px;
+}
+
+/* 输入框等 */
+input,
+select,
+textarea {
+  border-radius: 30px !important;
+  border: 2px solid #ffb6c1 !important;
+  padding: 10px 15px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+/* Excel 主题 */
+.theme-excel {
+  background-color: #e6f0e6 !important;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+}
+
+.theme-excel button:not(.px-4.py-2.rounded-full) {
+  background-color: #4caf50 !important;
+  color: white !important;
+  box-shadow: 0 4px 0 #2e7d32 !important;
+  border: 1px solid #2e7d32 !important;
+}
+
+.theme-excel .bg-white\/10,
+.theme-excel .backdrop-blur-md,
+.theme-excel .rounded-2xl {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid #aaa !important;
+  box-shadow: none !important;
+}
+
+.theme-excel h1,
+.theme-excel .text-cyan-400,
+.theme-excel .text-purple-400 {
+  color: #333 !important;
+  text-shadow: none !important;
+}
+
+.theme-excel .inline-block.px-4.py-1 {
+  background: #d4e3d4 !important;
+  border-color: #7a8a7a !important;
+  color: #333 !important;
+}
+/* ===== Excel 主题增强版 ===== */
+.theme-excel {
+  background-color: #e6f0e6 !important;
+  /* 浅绿色格子背景，格子大小 20x20，线条稍微明显一点 */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  position: relative;
+}
+
+/* 顶部列标（A, B, C...） */
+.theme-excel .excel-header {
+  position: absolute;
+  top: 0;
+  left: 30px; /* 给左侧行号留出空间 */
+  right: 0;
+  height: 24px;
+  background-color: #d4e3d4;
+  border-bottom: 1px solid #7a8a7a;
+  display: flex;
+  align-items: center;
+  padding-left: 4px;
+  font-family: "Segoe UI", "Arial", sans-serif;
+  font-size: 12px;
+  color: #333;
+  pointer-events: none; /* 不阻挡点击 */
+  z-index: 10;
+}
+
+.theme-excel .excel-header span {
+  display: inline-block;
+  width: 20px; /* 与格子宽度一致 */
+  text-align: center;
+  color: #333;
+  font-weight: normal;
+}
+
+/* 左侧行号（1, 2, 3...） */
+.theme-excel .excel-row-numbers {
+  position: absolute;
+  top: 24px; /* 从列标下方开始 */
+  left: 0;
+  width: 30px;
+  bottom: 0;
+  background-color: #d4e3d4;
+  border-right: 1px solid #7a8a7a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+  font-family: "Segoe UI", "Arial", sans-serif;
+  font-size: 12px;
+  color: #333;
+  pointer-events: none;
+  z-index: 10;
+  overflow-y: hidden;
+}
+
+.theme-excel .excel-row-numbers div {
+  height: 20px; /* 与格子高度一致 */
+  line-height: 20px;
+  width: 100%;
+  text-align: center;
+  color: #333;
+}
+
+/* 让主要内容区域避开行号列标 */
+.theme-excel .w-full.max-w-md {
+  position: relative;
+  z-index: 20; /* 确保内容在行号列标上方，但点击穿透问题已通过 pointer-events 解决 */
+  margin-left: 30px; /* 给左侧行号让出空间 */
+  margin-top: 24px; /* 给顶部列标让出空间 */
+  width: calc(100% - 30px) !important; /* 减去行号宽度 */
+}
+
+/* 调整卡片、按钮等样式，使其在 Excel 模式下更协调 */
+.theme-excel .bg-white\/10,
+.theme-excel .backdrop-blur-md,
+.theme-excel .rounded-2xl {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid #aaa !important;
+  box-shadow: none !important;
+}
+
+.theme-excel button:not(.px-4.py-2.rounded-full) {
+  background-color: #4caf50 !important;
+  color: white !important;
+  box-shadow: 0 4px 0 #2e7d32 !important;
+  border: 1px solid #2e7d32 !important;
+  border-radius: 4px !important; /* Excel 按钮是方中带圆 */
+}
+
+/* 段位标签 */
+.theme-excel .inline-block.px-4.py-1 {
+  background: #d4e3d4 !important;
+  border-color: #7a8a7a !important;
+  color: #333 !important;
+}
+
+/* 标题文字变暗 */
+.theme-excel h1,
+.theme-excel .text-cyan-400,
+.theme-excel .text-purple-400 {
+  color: #333 !important;
+  text-shadow: none !important;
+}
+
+/* 隐藏原有的背景装饰（小鱼等）在 Excel 模式下可能显得不协调，但也可以保留，随你 */
+.theme-excel .absolute.text-4xl,
+.theme-excel .absolute.text-5xl {
+  opacity: 0.1 !important; /* 调淡或改为 0 隐藏 */
+}
+/* 小鱼游动动画 */
+@keyframes swim {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(-15px) translateY(-5px);
+  }
+  50% {
+    transform: translateX(0) translateY(0);
+  }
+  75% {
+    transform: translateX(15px) translateY(5px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+.animate-swim {
+  animation: swim 12s ease-in-out infinite;
+}
